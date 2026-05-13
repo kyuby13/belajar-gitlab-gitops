@@ -18,7 +18,11 @@ spec:
 
     spec:
       containers:
-      - name: nginx
-        image: nginx
+      - name: nginx-app
+
+        image: registry.gitlab.com/project7112620/belajar-gitlab/nginx-app:latest
+
+        imagePullPolicy: Always
+
         ports:
         - containerPort: 80
