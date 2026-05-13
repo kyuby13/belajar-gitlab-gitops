@@ -41,7 +41,7 @@ deploy:
     - mv kubectl /usr/local/bin/
 
   variables:
-    KUBECONFIG: /etc/rancher/k3s/k3s.yaml
+    KUBECONFIG: /kubeconfig
 
   script:
     - kubectl apply -f deployment.yaml
