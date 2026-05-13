@@ -17,6 +17,10 @@ spec:
         app: nginx-app
 
     spec:
+
+      imagePullSecrets:
+        - name: gitlab-registry
+
       containers:
       - name: nginx-app
 
