@@ -24,7 +24,7 @@ spec:
       containers:
       - name: nginx-app
 
-        image: registry.gitlab.com/project7112620/belajar-gitlab/nginx-app:latest
+        image: registry.gitlab.com/project7112620/belajar-gitlab/nginx-app:IMAGE_TAG
 
         imagePullPolicy: Always
 
