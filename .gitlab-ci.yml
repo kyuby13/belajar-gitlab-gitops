@@ -40,6 +40,10 @@ deploy-dev:
 
   stage: deploy
 
+  environment:
+    name: development
+    url: http://192.168.10.15:30082
+
   only:
     - develop
 
@@ -48,8 +52,11 @@ deploy-dev:
 
   before_script:
     - apk add --no-cache curl sed
+
     - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+
     - chmod +x kubectl
+
     - mv kubectl /usr/local/bin/
 
   variables:
@@ -69,6 +76,10 @@ deploy-prod:
 
   stage: deploy
 
+  environment:
+    name: production
+    url: http://192.168.10.15:30081
+
   only:
     - main
 
@@ -77,8 +88,11 @@ deploy-prod:
 
   before_script:
     - apk add --no-cache curl sed
+
     - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+
     - chmod +x kubectl
+
     - mv kubectl /usr/local/bin/
 
   variables:
