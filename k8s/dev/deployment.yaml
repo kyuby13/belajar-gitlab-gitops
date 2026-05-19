@@ -3,6 +3,7 @@ kind: Deployment
 
 metadata:
   name: nginx-app
+  namespace: development
 
 spec:
   replicas: 1
@@ -25,8 +26,6 @@ spec:
       - name: nginx-app
 
         image: registry.gitlab.com/project7112620/belajar-gitlab/nginx-app:IMAGE_TAG
-
-        imagePullPolicy: Always
 
         ports:
         - containerPort: 80
