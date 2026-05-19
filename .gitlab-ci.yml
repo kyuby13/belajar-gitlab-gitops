@@ -57,8 +57,8 @@ deploy-dev:
 
   script:
     - >
-       helm upgrade --install nginx-dev ./helm/nginx-app \
-       -f ./helm/nginx-app/values-dev.yaml \
+       helm upgrade --install nginx-dev ./helm/nginx-app 
+       -f ./helm/nginx-app/values-dev.yaml 
        --set image.tag=$CI_COMMIT_SHORT_SHA
 
 # =========================
@@ -87,6 +87,6 @@ deploy-prod:
 
   script:
     - >
-      helm upgrade --install nginx-prod ./helm/nginx-app \
-      -f ./helm/nginx-app/values-prod.yaml \
+      helm upgrade --install nginx-prod ./helm/nginx-app 
+      -f ./helm/nginx-app/values-prod.yaml 
       --set image.tag=$CI_COMMIT_SHORT_SHA
