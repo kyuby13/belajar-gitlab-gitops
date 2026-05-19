@@ -56,9 +56,10 @@ deploy-dev:
     KUBECONFIG: /kubeconfig
 
   script:
-    - helm upgrade --install nginx-dev ./helm/nginx-app \
-        -f ./helm/nginx-app/values-dev.yaml \
-        --set image.tag=$CI_COMMIT_SHORT_SHA
+    - >
+       helm upgrade --install nginx-dev ./helm/nginx-app \
+       -f ./helm/nginx-app/values-dev.yaml \
+       --set image.tag=$CI_COMMIT_SHORT_SHA
 
 # =========================
 # PRODUCTION
@@ -85,6 +86,7 @@ deploy-prod:
     KUBECONFIG: /kubeconfig
 
   script:
-    - helm upgrade --install nginx-prod ./helm/nginx-app \
-        -f ./helm/nginx-app/values-prod.yaml \
-        --set image.tag=$CI_COMMIT_SHORT_SHA
+    - >
+      helm upgrade --install nginx-prod ./helm/nginx-app \
+      -f ./helm/nginx-app/values-prod.yaml \
+      --set image.tag=$CI_COMMIT_SHORT_SHA
