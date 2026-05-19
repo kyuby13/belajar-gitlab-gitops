@@ -37,6 +37,7 @@ build:
 
 deploy-dev:
   image: alpine/helm:latest
+  entrypoint: [""]
 
   stage: deploy
 
@@ -64,6 +65,7 @@ deploy-dev:
 
 deploy-prod:
   image: alpine/helm:latest
+  entrypoint: [""]
 
   stage: deploy
 
