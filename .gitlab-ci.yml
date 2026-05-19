@@ -36,7 +36,7 @@ build:
 # =========================
 
 deploy-dev:
-  image: alpine:latest
+  image: alpine/helm:latest
 
   stage: deploy
 
@@ -50,29 +50,20 @@ deploy-dev:
   tags:
     - main-runner
 
-  before_script:
-    - apk add --no-cache curl sed
-
-    - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-
-    - chmod +x kubectl
-
-    - mv kubectl /usr/local/bin/
-
   variables:
     KUBECONFIG: /kubeconfig
 
   script:
-    - sed -i "s|IMAGE_TAG|$CI_COMMIT_SHORT_SHA|g" k8s/dev/deployment.yaml
-
-    - kubectl apply -f k8s/dev/
+    - helm upgrade --install nginx-dev ./helm/nginx-app \
+        -f ./helm/nginx-app/values-dev.yaml \
+        --set image.tag=$CI_COMMIT_SHORT_SHA
 
 # =========================
 # PRODUCTION
 # =========================
 
 deploy-prod:
-  image: alpine:latest
+  image: alpine/helm:latest
 
   stage: deploy
 
@@ -86,19 +77,10 @@ deploy-prod:
   tags:
     - main-runner
 
-  before_script:
-    - apk add --no-cache curl sed
-
-    - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-
-    - chmod +x kubectl
-
-    - mv kubectl /usr/local/bin/
-
   variables:
     KUBECONFIG: /kubeconfig
 
   script:
-    - sed -i "s|IMAGE_TAG|$CI_COMMIT_SHORT_SHA|g" k8s/prod/deployment.yaml
-
-    - kubectl apply -f k8s/prod/
+    - helm upgrade --install nginx-prod ./helm/nginx-app \
+        -f ./helm/nginx-app/values-prod.yaml \
+        --set image.tag=$CI_COMMIT_SHORT_SHA

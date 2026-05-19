@@ -1,0 +1,17 @@
+appName: nginx-app
+
+replicaCount: 1
+
+namespace: default
+
+image:
+  repository: registry.gitlab.com/project7112620/belajar-gitlab/nginx-app
+
+  tag: latest
+
+service:
+  type: NodePort
+
+  port: 80
+
+  nodePort: 30080
