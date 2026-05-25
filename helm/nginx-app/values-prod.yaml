@@ -1,4 +1,4 @@
 image:
   repository: registry.gitlab.com/project7112620/belajar-gitlab/nginx-app
 
-  tag: latest
+  tag: c4d4a13d
