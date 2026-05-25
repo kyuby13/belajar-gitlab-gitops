@@ -53,14 +53,15 @@ update-dev:
     - sed -i "s/tag:.*/tag: $CI_COMMIT_SHORT_SHA/g" helm/nginx-app/values-dev.yaml
 
     - git config --global user.email "gitlab-ci@gitlab.com"
+
     - git config --global user.name "GitLab CI"
 
     - git remote set-url origin https://oauth2:$GITLAB_TOKEN@gitlab.com/project7112620/belajar-gitlab.git
 
     - git add helm/nginx-app/values-dev.yaml
 
-    - 'git commit -m "Update DEV image to $CI_COMMIT_SHORT_SHA" || true'
-    
+    - 'git commit -m "Update DEV image to $CI_COMMIT_SHORT_SHA" || echo "No changes"'
+
     - git push origin HEAD:develop
 
 # =========================
@@ -85,12 +86,13 @@ update-prod:
     - sed -i "s/tag:.*/tag: $CI_COMMIT_SHORT_SHA/g" helm/nginx-app/values-prod.yaml
 
     - git config --global user.email "gitlab-ci@gitlab.com"
+
     - git config --global user.name "GitLab CI"
 
     - git remote set-url origin https://oauth2:$GITLAB_TOKEN@gitlab.com/project7112620/belajar-gitlab.git
 
     - git add helm/nginx-app/values-prod.yaml
 
-    - 'git commit -m "Update PROD image to $CI_COMMIT_SHORT_SHA" || true'
-    
+    - 'git commit -m "Update PROD image to $CI_COMMIT_SHORT_SHA" || echo "No changes"'
+
     - git push origin HEAD:main
