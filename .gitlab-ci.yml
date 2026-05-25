@@ -59,7 +59,7 @@ update-dev:
 
       git add helm/nginx-app/values-dev.yaml
 
-      git commit -m "update-dev" || true
+      git commit -m "update-dev [skip ci]" || true
 
       git push origin HEAD:develop
 
@@ -93,6 +93,6 @@ update-prod:
 
       git add helm/nginx-app/values-prod.yaml
 
-      git commit -m "update-prod" || true
+      git commit -m "update-prod [skip ci]" || true
 
       git push origin HEAD:main
