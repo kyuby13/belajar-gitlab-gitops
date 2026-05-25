@@ -48,13 +48,20 @@ update-dev:
     - apk add --no-cache git sed
 
   script:
-    - sed -i "s/tag:.*/tag: $CI_COMMIT_SHORT_SHA/g" helm/nginx-app/values-dev.yaml
-    - git config --global user.email gitlab-ci@gitlab.com
-    - git config --global user.name "GitLab CI"
-    - 'git remote set-url origin https://oauth2:$GITLAB_TOKEN@gitlab.com/project7112620/belajar-gitlab.git'
-    - git add helm/nginx-app/values-dev.yaml
-    - git commit -m update-dev
-    - git push origin HEAD:develop
+    - |
+      sed -i "s/tag:.*/tag: $CI_COMMIT_SHORT_SHA/g" helm/nginx-app/values-dev.yaml
+
+      git config --global user.email "gitlab-ci@gitlab.com"
+
+      git config --global user.name "GitLab CI"
+
+      git remote set-url origin "https://oauth2:$GITLAB_TOKEN@gitlab.com/project7112620/belajar-gitlab.git"
+
+      git add helm/nginx-app/values-dev.yaml
+
+      git commit -m "update-dev" || true
+
+      git push origin HEAD:develop
 
 # =========================
 # UPDATE PRODUCTION
@@ -75,10 +82,17 @@ update-prod:
     - apk add --no-cache git sed
 
   script:
-    - sed -i "s/tag:.*/tag: $CI_COMMIT_SHORT_SHA/g" helm/nginx-app/values-prod.yaml
-    - git config --global user.email gitlab-ci@gitlab.com
-    - git config --global user.name "GitLab CI"
-    - 'git remote set-url origin https://oauth2:$GITLAB_TOKEN@gitlab.com/project7112620/belajar-gitlab.git'
-    - git add helm/nginx-app/values-prod.yaml
-    - git commit -m update-prod
-    - git push origin HEAD:main
+    - |
+      sed -i "s/tag:.*/tag: $CI_COMMIT_SHORT_SHA/g" helm/nginx-app/values-prod.yaml
+
+      git config --global user.email "gitlab-ci@gitlab.com"
+
+      git config --global user.name "GitLab CI"
+
+      git remote set-url origin "https://oauth2:$GITLAB_TOKEN@gitlab.com/project7112620/belajar-gitlab.git"
+
+      git add helm/nginx-app/values-prod.yaml
+
+      git commit -m "update-prod" || true
+
+      git push origin HEAD:main
