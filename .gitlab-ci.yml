@@ -1,12 +1,12 @@
 stages:
   - build
-  - deploy
+  - update-manifest
 
 variables:
   IMAGE_NAME: registry.gitlab.com/project7112620/belajar-gitlab/nginx-app
 
 # =========================
-# BUILD
+# BUILD IMAGE
 # =========================
 
 build:
@@ -32,19 +32,13 @@ build:
     - docker push $IMAGE_NAME:$CI_COMMIT_SHORT_SHA
 
 # =========================
-# DEVELOPMENT
+# UPDATE DEVELOPMENT
 # =========================
 
-deploy-dev:
-  image:
-    name: alpine/helm:latest
-    entrypoint: [""]
+update-dev:
+  image: alpine:latest
 
-  stage: deploy
-
-  environment:
-    name: development
-    url: http://192.168.10.15:30082
+  stage: update-manifest
 
   only:
     - develop
@@ -52,31 +46,31 @@ deploy-dev:
   tags:
     - main-runner
 
-  variables:
-    KUBECONFIG: /kubeconfig
+  before_script:
+    - apk add --no-cache git sed
 
   script:
-    - >
-       helm upgrade --install nginx-dev ./helm/nginx-app 
-       --namespace development
-       --create-namespace
-       -f ./helm/nginx-app/values-dev.yaml 
-       --set image.tag=$CI_COMMIT_SHORT_SHA
+    - sed -i "s/tag:.*/tag: $CI_COMMIT_SHORT_SHA/g" helm/nginx-app/values-dev.yaml
+
+    - git config --global user.email "gitlab-ci@gitlab.com"
+    - git config --global user.name "GitLab CI"
+
+    - git remote set-url origin https://oauth2:$GITLAB_TOKEN@gitlab.com/project7112620/belajar-gitlab.git
+
+    - git add helm/nginx-app/values-dev.yaml
+
+    - git commit -m "Update DEV image to $CI_COMMIT_SHORT_SHA" || echo "No changes"
+
+    - git push origin HEAD:develop
 
 # =========================
-# PRODUCTION
+# UPDATE PRODUCTION
 # =========================
 
-deploy-prod:
-  image:
-    name: alpine/helm:latest
-    entrypoint: [""]
+update-prod:
+  image: alpine:latest
 
-  stage: deploy
-
-  environment:
-    name: production
-    url: http://192.168.10.15:30081
+  stage: update-manifest
 
   only:
     - main
@@ -84,13 +78,19 @@ deploy-prod:
   tags:
     - main-runner
 
-  variables:
-    KUBECONFIG: /kubeconfig
+  before_script:
+    - apk add --no-cache git sed
 
   script:
-    - >
-      helm upgrade --install nginx-prod ./helm/nginx-app 
-      --namespace production
-      --create-namespace
-      -f ./helm/nginx-app/values-prod.yaml 
-      --set image.tag=$CI_COMMIT_SHORT_SHA
+    - sed -i "s/tag:.*/tag: $CI_COMMIT_SHORT_SHA/g" helm/nginx-app/values-prod.yaml
+
+    - git config --global user.email "gitlab-ci@gitlab.com"
+    - git config --global user.name "GitLab CI"
+
+    - git remote set-url origin https://oauth2:$GITLAB_TOKEN@gitlab.com/project7112620/belajar-gitlab.git
+
+    - git add helm/nginx-app/values-prod.yaml
+
+    - git commit -m "Update PROD image to $CI_COMMIT_SHORT_SHA" || echo "No changes"
+
+    - git push origin HEAD:main
