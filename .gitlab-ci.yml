@@ -59,7 +59,7 @@ update-dev:
 
     - git add helm/nginx-app/values-dev.yaml
 
-    - git commit -m "Update DEV image to $CI_COMMIT_SHORT_SHA" || echo "No changes"
+    - git commit -m "Update DEV image to $CI_COMMIT_SHORT_SHA" || true
 
     - git push origin HEAD:develop
 
@@ -91,6 +91,6 @@ update-prod:
 
     - git add helm/nginx-app/values-prod.yaml
 
-    - git commit -m "Update PROD image to $CI_COMMIT_SHORT_SHA" || echo "No changes"
+    - git commit -m "Update PROD image to $CI_COMMIT_SHORT_SHA" || true
 
     - git push origin HEAD:main
